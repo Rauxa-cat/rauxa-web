@@ -25,7 +25,7 @@ export function LanguageSelector({ className }: Props) {
   const t = useTranslations('locale');
 
   function handleLocaleChange(newLocale: string) {
-    router.replace(pathname, { locale: newLocale });
+    router.replace(pathname, { locale: newLocale, scroll: false });
   }
 
   return (
