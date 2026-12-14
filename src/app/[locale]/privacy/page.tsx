@@ -10,8 +10,15 @@ import {
 import { CompanyInfo } from '@/components/sections/shared/CompanyInfo';
 import { COVERMANAGER } from '@/lib/content/lab';
 import { CONTACT } from '@/lib/content/contact';
+import { META } from '@/lib/content/meta';
 
-const TREATMENTS = ['forms', 'booking', 'hosting', 'analytics'] as const;
+const TREATMENTS = [
+  'forms',
+  'booking',
+  'hosting',
+  'analytics',
+  'advertising',
+] as const;
 
 const TREATMENT_FIELDS = ['data', 'purpose', 'basis', 'retention'] as const;
 
@@ -56,6 +63,16 @@ export default async function PrivacyPage() {
     coverManager: (chunks: React.ReactNode) => (
       <a
         href={COVERMANAGER.privacyUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={LEGAL_LINK}
+      >
+        {chunks}
+      </a>
+    ),
+    meta: (chunks: React.ReactNode) => (
+      <a
+        href={META.privacyUrl}
         target="_blank"
         rel="noopener noreferrer"
         className={LEGAL_LINK}
@@ -131,6 +148,9 @@ export default async function PrivacyPage() {
               </li>
             ))}
           </ul>
+          <p className="text-muted-foreground leading-relaxed mt-4">
+            {t.rich('recipients.meta', richLinks)}
+          </p>
         </LegalSection>
 
         <LegalSection title={t('transfers.title')}>

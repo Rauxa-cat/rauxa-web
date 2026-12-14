@@ -12,6 +12,14 @@ import { CookieSettingsButton } from '@/components/consent/CookieSettingsButton'
 import { buttonVariants } from '@/components/ui/button';
 import { COOKIE_GROUPS } from '@/lib/content/cookies';
 import { COVERMANAGER } from '@/lib/content/lab';
+import { META } from '@/lib/content/meta';
+
+const GROUP_POLICY: Partial<
+  Record<(typeof COOKIE_GROUPS)[number]['key'], string>
+> = {
+  advertising: META.cookiesUrl,
+  booking: COVERMANAGER.cookiesUrl,
+};
 
 export async function generateMetadata({
   params,
@@ -52,7 +60,7 @@ export default async function CookiesPage() {
                 {t.rich(`groups.${key}.content`, {
                   link: (chunks) => (
                     <a
-                      href={COVERMANAGER.cookiesUrl}
+                      href={GROUP_POLICY[key]}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={LEGAL_LINK}
