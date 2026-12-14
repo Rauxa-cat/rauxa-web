@@ -555,7 +555,7 @@
     },
     "treatments": {
       "title": "Qué datos tratamos y para qué",
-      "intro": "Estos son los tratamientos que realizamos a través del sitio web. No tomamos decisiones automatizadas ni elaboramos perfiles con tus datos.",
+      "intro": "Estos son los tratamientos que realizamos a través del sitio web. No tomamos decisiones automatizadas ni elaboramos perfiles con tus datos. Si aceptas las cookies de Publicidad, Meta sí puede utilizarlos para elaborar perfiles publicitarios, como se explica en el apartado «Píxel de Meta».",
       "fields": {
         "data": "Datos",
         "purpose": "Finalidad",
@@ -589,20 +589,28 @@
         "purpose": "Elaborar estadísticas sobre el uso del sitio con Google Analytics 4. Solo se activa si aceptas las cookies de Análisis, como se detalla en la <cookies>política de cookies</cookies>.",
         "basis": "Tu consentimiento (art. 6.1.a RGPD y art. 22.2 de la Ley 34/2002), que puedes retirar en cualquier momento desde «Configurar cookies».",
         "retention": "14 meses."
+      },
+      "advertising": {
+        "title": "Píxel de Meta",
+        "data": "Identificador del navegador, páginas visitadas, procedencia de la visita (incluido el anuncio en el que has hecho clic), dirección IP y datos técnicos del dispositivo y del navegador.",
+        "purpose": "Medir los resultados de nuestras campañas en Facebook e Instagram y permitir que Meta optimice a quién se muestran. Solo se activa si aceptas las cookies de Publicidad, como se detalla en la <cookies>política de cookies</cookies>. RAUXA y Meta Platforms Ireland Limited son corresponsables de la recogida de estos datos y de su envío a Meta. Después, Meta los trata como responsable independiente y puede asociarlos a tu cuenta de Facebook o Instagram y utilizarlos para mostrarte anuncios, según su <meta>política de privacidad</meta>.",
+        "basis": "Tu consentimiento (art. 6.1.a RGPD y art. 22.2 de la Ley 34/2002), que puedes retirar en cualquier momento desde «Configurar cookies».",
+        "retention": "RAUXA no guarda estos datos. Meta los conserva según su política de privacidad."
       }
     },
     "recipients": {
       "title": "Destinatarios y encargados del tratamiento",
-      "intro": "No cedemos tus datos a terceros, salvo obligación legal. Para prestar el servicio, los siguientes proveedores tratan datos por cuenta de RAUXA como encargados del tratamiento, con un contrato que les obliga a protegerlos y a usarlos solo según nuestras instrucciones:",
+      "intro": "No cedemos tus datos a terceros, salvo obligación legal y el envío a Meta que se explica al final de este apartado. Para prestar el servicio, los siguientes proveedores tratan datos por cuenta de RAUXA como encargados del tratamiento, con un contrato que les obliga a protegerlos y a usarlos solo según nuestras instrucciones:",
       "brevo": "Sendinblue SAS (Francia). Envía a info@rauxa.cat los mensajes de los formularios.",
       "upstash": "Upstash, Inc. (Estados Unidos). Guarda temporalmente la dirección IP para limitar los envíos de los formularios.",
       "vercel": "Vercel Inc. (Estados Unidos). Aloja el sitio web y proporciona las estadísticas sin cookies.",
-      "google": "Google Ireland Limited (Irlanda). Aloja el correo electrónico (Google Workspace) en el que se reciben los mensajes de los formularios y proporciona Google Analytics 4, este último solo si aceptas las cookies de Análisis.",
-      "coverManager": "Restaurant Booking & Distribution Services S.L. (España). Gestiona las reservas de RAUXA LAB. Según sus condiciones, los datos de las reservas también pueden compartirse con otros restaurantes que usan el mismo software, únicamente para detectar reservas duplicadas. Si una reserva requiere tarjeta de garantía, los datos de la tarjeta los trata directamente la pasarela de pago integrada en CoverManager, sin pasar por RAUXA. Puedes consultar su <coverManager>política de privacidad</coverManager>."
+      "google": "Google Ireland Limited (Irlanda). Aloja el correo electrónico (Google Workspace) en el que se reciben los mensajes de los formularios. También proporciona Google Analytics 4, que solo se activa si aceptas las cookies de Análisis, y Google Tag Manager, la herramienta que carga Google Analytics 4 y el píxel de Meta. Google Tag Manager solo se carga si aceptas las cookies de Análisis o las de Publicidad; al hacerlo, recibe tu dirección IP y datos técnicos del navegador, pero no instala cookies.",
+      "coverManager": "Restaurant Booking & Distribution Services S.L. (España). Gestiona las reservas de RAUXA LAB. Según sus condiciones, los datos de las reservas también pueden compartirse con otros restaurantes que usan el mismo software, únicamente para detectar reservas duplicadas. Si una reserva requiere tarjeta de garantía, los datos de la tarjeta los trata directamente la pasarela de pago integrada en CoverManager, sin pasar por RAUXA. Puedes consultar su <coverManager>política de privacidad</coverManager>.",
+      "meta": "Además, si aceptas las cookies de Publicidad, el píxel envía los datos de tu visita a Meta Platforms Ireland Limited (Irlanda). Meta no actúa como encargado del tratamiento, sino como corresponsable de la recogida y el envío de esos datos y, después, como responsable independiente, tal como se detalla en el apartado «Píxel de Meta». Puedes ejercer tus derechos sobre estos datos ante RAUXA o directamente ante Meta, según su <meta>política de privacidad</meta>."
     },
     "transfers": {
       "title": "Transferencias internacionales",
-      "content": "Vercel, Upstash y Google pueden tratar datos en Estados Unidos. Las tres empresas están adheridas al Marco de Privacidad de Datos UE-EE. UU. (EU-U.S. Data Privacy Framework), que la Comisión Europea reconoce como garantía de un nivel de protección adecuado."
+      "content": "Vercel, Upstash, Google y Meta pueden tratar datos en Estados Unidos. Las cuatro empresas están adheridas al Marco de Privacidad de Datos UE-EE. UU. (EU-U.S. Data Privacy Framework), que la Comisión Europea reconoce como garantía de un nivel de protección adecuado."
     },
     "rights": {
       "title": "Tus derechos",
@@ -646,7 +654,7 @@
       "title": "Modificaciones",
       "content": "Podemos modificar esta política para adaptarla a cambios legislativos o en nuestros servicios. Publicaremos cualquier cambio en esta página junto con su fecha de actualización."
     },
-    "lastUpdated": "Última actualización: 9 de noviembre de 2026"
+    "lastUpdated": "Última actualización: 14 de diciembre de 2026"
   },
   "cookies": {
     "title": "Política de Cookies",
@@ -657,14 +665,14 @@
     },
     "cookiesWeUse": {
       "title": "Cookies que utilizamos",
-      "intro": "Las cookies de este sitio se agrupan en dos categorías: las técnicas, que están siempre activas, y las de análisis, que solo se instalan si las aceptas. No utilizamos cookies publicitarias ni de redes sociales."
+      "intro": "Las cookies de este sitio se agrupan en tres categorías: las técnicas, que están siempre activas, y las de análisis y las de publicidad, que solo se instalan si las aceptas."
     },
     "groups": {
       "technical": {
         "title": "Técnicas",
         "content": "Son necesarias para que el sitio funcione y recuerde tus preferencias, por lo que no requieren tu consentimiento.",
         "cookies": {
-          "consent": "Guarda tu elección sobre las cookies de análisis y la fecha en que la hiciste, para no volver a preguntarte en cada visita.",
+          "consent": "Guarda tu elección sobre las cookies de análisis y de publicidad y la fecha en que la hiciste, para no volver a preguntarte en cada visita.",
           "locale": "Recuerda el idioma del sitio (español o catalán) que has elegido.",
           "theme": "Recuerda el tema de color (claro, oscuro o el del sistema) que has elegido con el selector."
         }
@@ -675,6 +683,15 @@
         "cookies": {
           "ga": "Asigna a tu navegador un identificador aleatorio para distinguir a los visitantes en las estadísticas.",
           "gaSession": "Mantiene el estado de la visita para las mismas estadísticas."
+        }
+      },
+      "advertising": {
+        "title": "Publicidad: píxel de Meta",
+        "content": "Solo se instalan si aceptas las cookies de Publicidad. Las utiliza el píxel de Meta, que envía a Meta las páginas que visitas en el sitio para medir los resultados de nuestras campañas en Facebook e Instagram y optimizar a quién se muestran. Si tienes una cuenta de Facebook o Instagram, Meta puede asociar estos datos a ella. Más información en la <link>política de cookies de Meta</link>.",
+        "cookies": {
+          "fbp": "Asigna a tu navegador un identificador para que Meta reconozca tus visitas y las relacione con sus anuncios.",
+          "fbc": "Guarda el identificador del anuncio en el que has hecho clic para atribuirle tu visita.",
+          "fr": "Permite a Meta relacionar tu visita con tu cuenta de Facebook o Instagram, si ya tienes esta cookie en el navegador."
         }
       },
       "booking": {
@@ -699,7 +716,9 @@
       "google": "Propia (gestionada por Google)",
       "coverManager": "Tercero (CoverManager)",
       "stripe": "Tercero (Stripe)",
-      "newRelic": "Tercero (New Relic)"
+      "newRelic": "Tercero (New Relic)",
+      "meta": "Propia (gestionada por Meta)",
+      "metaThirdParty": "Tercero (Meta)"
     },
     "storage": {
       "local": "Almacenamiento local",
@@ -711,22 +730,23 @@
       "days14": "14 días",
       "hours4": "4 horas como máximo",
       "tab": "Hasta cerrar la pestaña",
-      "untilDeleted": "Hasta que lo elimines"
+      "untilDeleted": "Hasta que lo elimines",
+      "days90": "90 días"
     },
     "consent": {
       "title": "Cambiar o retirar tu consentimiento",
-      "content": "Guardamos tu elección durante 12 meses, tanto si aceptas como si rechazas. Puedes cambiarla o retirarla en cualquier momento desde «Configurar cookies», en el pie de página o en el botón siguiente. Si retiras el consentimiento, eliminamos las cookies de Google Analytics y recargamos la página. Las cookies del motor de reservas están en dominios de terceros, por lo que solo puedes eliminarlas desde tu navegador, como se explica a continuación.",
+      "content": "Guardamos tu elección durante 12 meses, tanto si aceptas como si rechazas. Puedes cambiarla o retirarla en cualquier momento desde «Configurar cookies», en el pie de página o en el botón siguiente. Si retiras el consentimiento, eliminamos las cookies propias de la categoría que rechazas y recargamos la página. La cookie fr de Meta y las del motor de reservas están en dominios de terceros, por lo que solo puedes eliminarlas desde tu navegador, como se explica a continuación.",
       "button": "Configurar cookies"
     },
     "transfers": {
       "title": "Transferencias internacionales",
-      "content": "Google, Stripe y New Relic pueden tratar en Estados Unidos los datos que obtienen a través de estas cookies. Las tres empresas están adheridas al Marco de Privacidad de Datos UE-EE. UU. (EU-U.S. Data Privacy Framework), que la Comisión Europea reconoce como garantía de un nivel de protección adecuado."
+      "content": "Google, Meta, Stripe y New Relic pueden tratar en Estados Unidos los datos que obtienen a través de estas cookies. Las cuatro empresas están adheridas al Marco de Privacidad de Datos UE-EE. UU. (EU-U.S. Data Privacy Framework), que la Comisión Europea reconoce como garantía de un nivel de protección adecuado."
     },
     "browser": {
       "title": "Cómo eliminar o bloquear las cookies desde el navegador",
       "content": "Desde la configuración de tu navegador puedes eliminar las cookies ya instaladas, incluidas las de terceros, y bloquear las nuevas. Si bloqueas las cookies técnicas, es posible que el sitio no recuerde tu idioma ni tu elección sobre las cookies. Consulta la ayuda de tu navegador:"
     },
-    "lastUpdated": "Última actualización: 9 de noviembre de 2026"
+    "lastUpdated": "Última actualización: 14 de diciembre de 2026"
   },
   "legal-notice": {
     "title": "Aviso Legal",
@@ -780,7 +800,7 @@
   "consent": {
     "banner": {
       "title": "Cookies",
-      "text": "En RAUXA utilizamos cookies propias y de terceros para analizar el uso de la web. Puedes aceptarlas, rechazarlas o gestionar tus preferencias en el panel de configuración. Consulta más información en la <link>política de cookies</link>.",
+      "text": "En RAUXA utilizamos cookies propias y de terceros para analizar el uso de la web y medir nuestras campañas publicitarias. Puedes aceptarlas, rechazarlas o gestionar tus preferencias en el panel de configuración. Consulta más información en la <link>política de cookies</link>.",
       "accept": "Aceptar",
       "reject": "Rechazar",
       "configure": "Configurar"
@@ -796,6 +816,10 @@
         "analytics": {
           "title": "Análisis",
           "description": "Nos permiten medir las visitas y el uso de la web con Google Analytics. También las utilizan el motor de reservas de CoverManager y su monitorización técnica con New Relic."
+        },
+        "advertising": {
+          "title": "Publicidad",
+          "description": "Nos permiten medir y optimizar nuestras campañas en Facebook e Instagram con el píxel de Meta, que envía a Meta información sobre tu visita a la web."
         },
         "alwaysActive": "Siempre activas"
       },

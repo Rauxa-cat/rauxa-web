@@ -5,7 +5,10 @@ import { ConsentProvider } from './ConsentProvider';
 // instead of getting it in the HTML and losing it at hydration.
 export async function Consent({ children }: { children: React.ReactNode }) {
   const stored = await getConsent();
-  const initial = stored && { analytics: stored.analytics };
+  const initial = stored && {
+    analytics: stored.analytics,
+    advertising: stored.advertising,
+  };
 
   return <ConsentProvider initial={initial}>{children}</ConsentProvider>;
 }

@@ -10,15 +10,17 @@ import {
 } from 'react';
 import { AnimatePresence } from 'motion/react';
 import {
+  CONSENT_CATEGORIES,
   CONSENT_COOKIE,
   NO_CONSENT,
   type ConsentCategories,
 } from '@/lib/consent/consent';
 import {
-  clearAnalyticsCookies,
+  clearRejectedCookies,
   signalConsent,
   storeConsent,
 } from '@/lib/consent/browser';
+import { gtmLoaded } from '@/lib/analytics/gtm';
 import { CookieBanner } from './CookieBanner';
 import { ConsentSettingsDialog } from './ConsentSettingsDialog';
 
@@ -32,14 +34,29 @@ type ConsentContextValue = ConsentState & {
 const ConsentContext = createContext<ConsentContextValue | null>(null);
 
 // Tags that already ran keep their scripts and timers in the page; only a
-// reload leaves it with nothing but what is still granted. The GA cookies go
-// on any rejection, since they can outlive an earlier grant the visitor is no
-// longer bound to.
-function applyConsent(next: ConsentCategories, previous: ConsentCategories) {
+// reload leaves it with nothing but what is still granted. A grant reloads
+// too when GTM is already running: its tags only fire on Initialization, which
+// has passed, and one blocked there does not fire on a later consent update.
+// Only the tab where the visitor saved reloads for that: another tab may hold a
+// half-written form or a booking, and gets the grant on its next load.
+// A rejected category's cookies go on any rejection, since they can outlive an
+// earlier grant the visitor is no longer bound to.
+function applyConsent(
+  next: ConsentCategories,
+  previous: ConsentCategories,
+  { reloadOnGrant }: { reloadOnGrant: boolean },
+) {
+  const running = gtmLoaded();
   signalConsent(next, previous);
-  if (next.analytics) return false;
-  clearAnalyticsCookies();
-  if (!previous.analytics) return false;
+  clearRejectedCookies(next);
+  const changed = (category: keyof ConsentCategories, granted: boolean) =>
+    next[category] === granted && previous[category] !== granted;
+  const withdrawn = CONSENT_CATEGORIES.some((c) => changed(c, false));
+  const grantedLate =
+    reloadOnGrant &&
+    running &&
+    CONSENT_CATEGORIES.some((c) => changed(c, true));
+  if (!withdrawn && !grantedLate) return false;
   window.location.reload();
   return true;
 }
@@ -70,7 +87,9 @@ export function ConsentProvider({
   useEffect(() => {
     const channel = new BroadcastChannel(CONSENT_COOKIE);
     channel.onmessage = ({ data }: MessageEvent<ConsentCategories>) => {
-      if (applyConsent(data, categoriesRef.current)) return;
+      if (applyConsent(data, categoriesRef.current, { reloadOnGrant: false })) {
+        return;
+      }
       setState({ decided: true, categories: data });
     };
     channelRef.current = channel;
@@ -83,7 +102,9 @@ export function ConsentProvider({
       save: (next) => {
         storeConsent(next);
         channelRef.current?.postMessage(next);
-        if (applyConsent(next, state.categories)) return;
+        if (applyConsent(next, state.categories, { reloadOnGrant: true })) {
+          return;
+        }
 
         setState({ decided: true, categories: next });
         setSettingsOpen(false);

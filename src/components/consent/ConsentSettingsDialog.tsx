@@ -113,6 +113,13 @@ function ConsentSettingsForm({ onNavigate }: { onNavigate: () => void }) {
             setDraft((current) => ({ ...current, analytics }))
           }
         />
+        <CategoryRow
+          category="advertising"
+          checked={draft.advertising}
+          onCheckedChange={(advertising) =>
+            setDraft((current) => ({ ...current, advertising }))
+          }
+        />
       </ul>
 
       <div className="grid gap-2 sm:grid-cols-3">

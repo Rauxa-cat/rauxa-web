@@ -1,6 +1,8 @@
 import {
+  CONSENT_CATEGORIES,
   consentCookie,
   consentSignals,
+  needsGtm,
   type ConsentCategories,
 } from './consent';
 import { bootConsent, loadGtm } from '@/lib/analytics/gtm';
@@ -32,12 +34,17 @@ export function signalConsent(
   bootConsent();
   // Only exists when GTM is configured; without it there is nobody to tell.
   window.gtag?.('consent', 'update', consentSignals(next));
-  if (next.analytics && !previous.analytics) loadGtm();
+  // A previous choice that needed GTM already has it loading, from the root
+  // layout or an earlier grant; loading it here too could run it twice.
+  if (needsGtm(next) && !needsGtm(previous)) loadGtm();
 }
 
-const ANALYTICS_COOKIES = [/^_ga$/, /^_ga_/, /^_gid$/];
+const CATEGORY_COOKIES: Record<keyof ConsentCategories, RegExp[]> = {
+  analytics: [/^_ga$/, /^_ga_/, /^_gid$/],
+  advertising: [/^_fbp$/, /^_fbc$/],
+};
 
-// GA writes its cookies on the widest domain they are
+// GA and the Meta pixel write their cookies on the widest domain they are
 // allowed (`.rauxa.cat`), and an expiry only removes a cookie when it names
 // the same domain, so every parent of the host is tried along with the host.
 function domainsOf(hostname: string) {
@@ -49,11 +56,14 @@ function domainsOf(hostname: string) {
   return [undefined, ...parents];
 }
 
-export function clearAnalyticsCookies() {
+export function clearRejectedCookies(categories: ConsentCategories) {
+  const patterns = CONSENT_CATEGORIES.filter(
+    (category) => !categories[category],
+  ).flatMap((category) => CATEGORY_COOKIES[category]);
   const names = document.cookie
     .split(';')
     .map((pair) => pair.split('=')[0].trim())
-    .filter((name) => ANALYTICS_COOKIES.some((pattern) => pattern.test(name)));
+    .filter((name) => patterns.some((pattern) => pattern.test(name)));
 
   for (const name of names) {
     for (const domain of domainsOf(location.hostname)) {

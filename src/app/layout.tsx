@@ -11,6 +11,7 @@ import { HERO_HOLD_SCRIPT } from '@/components/sections/hero/hold';
 import { NO_JS_CSS } from '@/lib/motion';
 import { GTM_ID, consentScript, gtmScript } from '@/lib/analytics/gtm';
 import { getConsent } from '@/lib/consent/server';
+import { needsGtm } from '@/lib/consent/consent';
 
 const rauxaPrimary = localFont({
   src: './fonts/AlfredinoSemirounded.ttf',
@@ -82,7 +83,7 @@ export default async function RootLayout({
             <script
               dangerouslySetInnerHTML={{ __html: consentScript(consent) }}
             />
-            {consent?.analytics && (
+            {consent && needsGtm(consent) && (
               <Script id="gtm" strategy="afterInteractive">
                 {`${consentScript(consent)}\n${gtmScript(GTM_ID)}`}
               </Script>
