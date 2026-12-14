@@ -2,22 +2,43 @@ export const CONSENT_COOKIE = 'rauxa_consent';
 
 // Bump it when the categories or the vendors behind them change: a stored
 // choice with another version counts as undecided and the banner comes back.
-export const CONSENT_VERSION = 1;
+export const CONSENT_VERSION = 2;
 
 export const CONSENT_MAX_AGE = 60 * 60 * 24 * 365;
 
-// Analytics only: the site runs no ad tags (no Meta pixel, no Google Ads
-// conversions or remarketing). Adding one means a new category here and a
-// bumped CONSENT_VERSION, so everyone is asked again.
-export type ConsentCategories = { analytics: boolean };
+export type ConsentCategories = { analytics: boolean; advertising: boolean };
+
+export const CONSENT_CATEGORIES = [
+  'analytics',
+  'advertising',
+] as const satisfies readonly (keyof ConsentCategories)[];
 
 export type StoredConsent = ConsentCategories & {
   version: number;
   date: string;
 };
 
-export const NO_CONSENT: ConsentCategories = { analytics: false };
-export const ALL_CONSENT: ConsentCategories = { analytics: true };
+export const NO_CONSENT: ConsentCategories = {
+  analytics: false,
+  advertising: false,
+};
+export const ALL_CONSENT: ConsentCategories = {
+  analytics: true,
+  advertising: true,
+};
+
+export const isConsentCategories = (
+  value: unknown,
+): value is ConsentCategories =>
+  typeof value === 'object' &&
+  value !== null &&
+  CONSENT_CATEGORIES.every(
+    (category) =>
+      typeof (value as Record<string, unknown>)[category] === 'boolean',
+  );
+
+export const needsGtm = ({ analytics, advertising }: ConsentCategories) =>
+  analytics || advertising;
 
 export function parseConsent(raw: string | undefined): StoredConsent | null {
   if (!raw) return null;
@@ -31,11 +52,12 @@ export function parseConsent(raw: string | undefined): StoredConsent | null {
     ) {
       return null;
     }
-    const { analytics, date } = value as Partial<StoredConsent>;
+    const { analytics, advertising, date } = value as Partial<StoredConsent>;
     return {
       version: CONSENT_VERSION,
       date: typeof date === 'string' ? date : '',
       analytics: analytics === true,
+      advertising: advertising === true,
     };
   } catch {
     return null;
@@ -47,6 +69,7 @@ export function serializeConsent(categories: ConsentCategories): string {
     version: CONSENT_VERSION,
     date: new Date().toISOString(),
     analytics: categories.analytics,
+    advertising: categories.advertising,
   };
   return encodeURIComponent(JSON.stringify(stored));
 }
@@ -54,10 +77,15 @@ export function serializeConsent(categories: ConsentCategories): string {
 export const consentCookie = (categories: ConsentCategories, secure: boolean) =>
   `${CONSENT_COOKIE}=${serializeConsent(categories)}; Path=/; Max-Age=${CONSENT_MAX_AGE}; SameSite=Lax${secure ? '; Secure' : ''}`;
 
-export const consentSignals = ({ analytics }: ConsentCategories) =>
+const signal = (granted: boolean) => (granted ? 'granted' : 'denied');
+
+// Publicidad only covers the Meta pixel, so it grants a custom type that the
+// pixel's GTM tag requires; Google's ad signals have no category and stay denied.
+export const consentSignals = ({ analytics, advertising }: ConsentCategories) =>
   ({
-    analytics_storage: analytics ? 'granted' : 'denied',
+    analytics_storage: signal(analytics),
     ad_storage: 'denied',
     ad_user_data: 'denied',
     ad_personalization: 'denied',
+    meta_storage: signal(advertising),
   }) as const;

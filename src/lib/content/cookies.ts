@@ -4,6 +4,8 @@
 export type CookieOwner =
   | 'own'
   | 'google'
+  | 'meta'
+  | 'metaThirdParty'
   | 'coverManager'
   | 'stripe'
   | 'newRelic';
@@ -63,6 +65,33 @@ export const COOKIE_GROUPS = [
         storage: 'cookie',
         key: 'gaSession',
         duration: 'years2',
+      },
+    ],
+  },
+  {
+    key: 'advertising',
+    cookies: [
+      {
+        name: '_fbp',
+        owner: 'meta',
+        storage: 'cookie',
+        key: 'fbp',
+        duration: 'days90',
+      },
+      {
+        // Only written when the visit comes from an ad click (`fbclid`).
+        name: '_fbc',
+        owner: 'meta',
+        storage: 'cookie',
+        key: 'fbc',
+        duration: 'days90',
+      },
+      {
+        name: 'fr',
+        owner: 'metaThirdParty',
+        storage: 'cookie',
+        key: 'fr',
+        duration: 'days90',
       },
     ],
   },
