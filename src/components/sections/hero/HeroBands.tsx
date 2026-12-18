@@ -1,12 +1,6 @@
-'use client';
-
-import { useEffect, useState } from 'react';
-import { m } from 'motion/react';
 import { cn } from '@/lib/utils';
-import { MASK_DURATION, STAGGER_GAP, maskTransition, NOJS } from '@/lib/motion';
-import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { MASK_DURATION, STAGGER_GAP } from '@/lib/motion';
 import { HeroPunch } from './HeroPunch';
-import { useHeroHeld } from './HeroHold';
 import type { HeroBand, HeroBandVariant } from './types';
 
 // The leading is what centres the bridge between the two bands, and it stops
@@ -25,66 +19,47 @@ const bandVariant: Record<HeroBandVariant, string> = {
     'text-[clamp(2.24rem,12.24vw,3.67rem)] md:text-[clamp(3.67rem,7.65vw,4.54rem)] lg:text-[clamp(1.42rem,7.1vw,6.7rem)]',
 };
 
-export function HeroBands({ bands }: { bands: HeroBand[] }) {
-  const held = useHeroHeld();
-  const reduce = useReducedMotion();
-  const [unclipped, setUnclipped] = useState(false);
+const ms = (seconds: number) => `${Math.round(seconds * 1000)}ms`;
 
-  // Timed off the reveal, never fired from the band's `onAnimationComplete`:
-  // Motion re-binds that listener on every prop update, so the no-op animation
-  // of a still-held band settles into the handler bound after the release and
-  // lights the punch at t=0.
+// CSS and not Motion, like the aperture, so the copy starts on the same hold
+// release instead of waiting for hydration as well. See "The hero hold" in
+// CLAUDE.md.
+export function HeroBands({ bands }: { bands: HeroBand[] }) {
   const ignitionDelay =
     bands.findIndex((band) => band.variant === 'punch') * STAGGER_GAP +
     MASK_DURATION;
 
-  useEffect(() => {
-    if (held) return;
-    const lift = setTimeout(
-      () => setUnclipped(true),
-      reduce ? 0 : ignitionDelay * 1000,
-    );
-    return () => clearTimeout(lift);
-  }, [held, reduce, ignitionDelay]);
-
   return (
     <h1 className="font-brand mt-6 font-normal tracking-[-0.012em]">
-      {bands.map((band, i) => (
-        <span
-          key={i}
-          className={cn(
-            'block',
-            // The halo has to bloom past the reveal mask, so the clip is only
-            // held while the band is still rising.
-            band.variant === 'punch' && unclipped
-              ? 'overflow-visible'
-              : 'overflow-hidden',
-          )}
-        >
-          <m.span
-            {...NOJS.reset}
-            className={cn(
-              'block whitespace-pre-line',
-              band.variant === 'punch' && band.size === 'lg'
-                ? LEAD_TYPE
-                : bandVariant[band.variant],
-            )}
-            initial={{ opacity: 0, y: '110%' }}
-            animate={held ? { opacity: 0, y: '110%' } : { opacity: 1, y: 0 }}
-            transition={maskTransition(i * STAGGER_GAP)}
+      {bands.map((band, i) => {
+        const delay = { animationDelay: ms(i * STAGGER_GAP) };
+
+        return (
+          <span
+            key={i}
+            data-hero-open
+            className="block [animation:var(--hero-mask)] motion-reduce:[animation:none]"
+            style={delay}
           >
-            {band.variant === 'punch' ? (
-              <HeroPunch
-                text={band.text}
-                ignited={!held}
-                delay={ignitionDelay}
-              />
-            ) : (
-              band.text
-            )}
-          </m.span>
-        </span>
-      ))}
+            <span
+              data-hero-open
+              className={cn(
+                'block whitespace-pre-line [animation:var(--hero-rise)] motion-reduce:[animation:hero-show_300ms_var(--hero-ease)_both]',
+                band.variant === 'punch' && band.size === 'lg'
+                  ? LEAD_TYPE
+                  : bandVariant[band.variant],
+              )}
+              style={delay}
+            >
+              {band.variant === 'punch' ? (
+                <HeroPunch text={band.text} delay={ms(ignitionDelay)} />
+              ) : (
+                band.text
+              )}
+            </span>
+          </span>
+        );
+      })}
     </h1>
   );
 }

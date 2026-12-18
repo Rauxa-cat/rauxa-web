@@ -22,8 +22,6 @@ export const maskIn = (delay = 0): Variants => ({
 
 export const STAGGER_GAP = 0.12;
 
-export const IGNITION = { duration: 0.75 } as const;
-
 // Motion writes each primitive's `initial` state into the server HTML as an
 // inline style, and with scripts off nothing ever runs to clear it: the hero
 // copy, the service rows and every contact field ship invisible. NO_JS_CSS puts

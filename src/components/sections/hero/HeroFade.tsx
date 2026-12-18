@@ -1,11 +1,7 @@
-'use client';
+import { cn } from '@/lib/utils';
 
-import { m } from 'motion/react';
-import { EASE, NOJS } from '@/lib/motion';
-import { useHeroHeld } from './HeroHold';
-
-// Waits on the hold rather than on mount, so the copy never arrives over a
-// frame the photo has not reached.
+// Rides the hold rather than mount, so the copy never arrives over a frame the
+// photo has not reached.
 export function HeroFade({
   children,
   delay = 0,
@@ -15,17 +11,16 @@ export function HeroFade({
   delay?: number;
   className?: string;
 }) {
-  const held = useHeroHeld();
-
   return (
-    <m.div
-      {...NOJS.reset}
-      className={className}
-      initial={{ opacity: 0, y: 16 }}
-      animate={held ? { opacity: 0, y: 16 } : { opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, delay, ease: EASE }}
+    <div
+      data-hero-open
+      className={cn(
+        '[animation:var(--hero-lift)] motion-reduce:[animation:hero-show_700ms_var(--hero-ease)_both]',
+        className,
+      )}
+      style={{ animationDelay: `${Math.round(delay * 1000)}ms` }}
     >
       {children}
-    </m.div>
+    </div>
   );
 }
