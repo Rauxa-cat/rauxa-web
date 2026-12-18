@@ -2,7 +2,6 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { LAB } from '@/lib/content/lab';
 import { formatPrice } from '@/lib/utils';
 import { FadeIn, RevealItem, RevealList } from '@/components/motion/Reveal';
-import { RowIndex } from '../shared/RowIndex';
 import { SectionHeader } from '../shared/SectionHeader';
 import { SectionShell } from '../shared/SectionShell';
 import type { Menu } from './loadMenu';
@@ -34,15 +33,12 @@ export async function LabMenu({ menu }: { menu: Menu }) {
         />
 
         <div className="mt-16 space-y-16 md:mt-24 md:space-y-24">
-          {menu.kitchen.map((section, i) => (
+          {menu.kitchen.map((section) => (
             <div
               key={section.id}
               className="grid gap-6 md:grid-cols-[1fr_3fr] md:gap-10"
             >
-              <FadeIn className="flex items-baseline gap-4 self-start md:sticky md:top-24 md:flex-col md:gap-2">
-                <RowIndex className="text-xl">
-                  {String(i + 1).padStart(2, '0')}
-                </RowIndex>
+              <FadeIn className="self-start md:sticky md:top-24">
                 <h3 className="text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.1] font-normal">
                   {section.name}
                 </h3>
