@@ -1,5 +1,5 @@
 const HOLD = 'data-hero-hold';
-const STALL_MS = 4000;
+const STALL_MS = 2500;
 
 // An expando and not an attribute: the script marks the photo before React
 // hydrates, and an attribute the server never rendered is a hydration mismatch.
@@ -25,20 +25,19 @@ declare global {
 // otherwise lift whatever hold is on the page by then.
 export const HERO_HOLD_SCRIPT = `(function(){var d=document.documentElement,t,i,R,p=window.__rauxaHeroHold=new Promise(function(s){R=s});d.setAttribute('${HOLD}','');var r=function(){if(!R)return;clearTimeout(t);d.removeAttribute('${HOLD}');if(i)i.heroHeld=true;R();R=null};document.addEventListener('DOMContentLoaded',function(){i=document.querySelector('img[data-hero-photo]');if(!i||!i.decode)return r();i.heroRelease=p;t=setTimeout(r,${STALL_MS});i.decode().then(r,r)})})()`;
 
-export function holdUntilDecoded(onRelease: () => void) {
+export function holdUntilDecoded() {
   const root = document.documentElement;
   const photo = document.querySelector<HeroPhoto>('img[data-hero-photo]');
-  if (!photo || photo.heroHeld) {
-    onRelease();
-    return;
-  }
+  if (!photo || photo.heroHeld) return;
 
-  // A cold load hydrating mid-hold joins the script's release instead of
-  // arming a second decode and stall timer of its own. Before
-  // `DOMContentLoaded` the script has not claimed the photo yet, but it will.
+  // A cold load hydrating mid-hold leaves the release to the script instead of
+  // arming a second decode and stall timer, which would count from hydration.
+  // Before `DOMContentLoaded` the script has not claimed the photo yet, but it
+  // will.
   const inFlight =
     photo.heroRelease ??
     (document.readyState === 'loading' ? window.__rauxaHeroHold : undefined);
+  if (inFlight) return () => root.removeAttribute(HOLD);
 
   // `decode()` cannot be cancelled, so a navigation away leaves one in flight
   // that would resolve into the next page and lift a hold it knows nothing
@@ -50,20 +49,7 @@ export function holdUntilDecoded(onRelease: () => void) {
     clearTimeout(stall);
     root.removeAttribute(HOLD);
     photo.heroHeld = true;
-    onRelease();
   };
-
-  if (inFlight) {
-    inFlight.then(() => {
-      if (done) return;
-      done = true;
-      onRelease();
-    });
-    return () => {
-      done = true;
-      root.removeAttribute(HOLD);
-    };
-  }
 
   root.setAttribute(HOLD, '');
   const stall = setTimeout(release, STALL_MS);

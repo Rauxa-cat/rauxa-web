@@ -64,6 +64,15 @@ falls back to the system serif; it shows in the `ca` copy. That fallback's ink a
 rises above Alfredino's ascender, which is what puts a floor under the `leading-*`
 of any heading inside a reveal mask.
 
+Alfredino and VT323 ship as WOFF2 subsets (Latin, Latin Extended-A, general
+punctuation and arrows). A character outside those ranges falls back to the system
+font. To regenerate one from its original TTF (in git history), use fontTools:
+
+```bash
+pyftsubset VT323-Regular.ttf --flavor=woff2 --layout-features='*' \
+  --unicodes='U+0000-017F,U+0237,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+25C6,U+FEFF,U+FFFD'
+```
+
 ### Translations
 
 Translation strings live in `messages/es.json` and `messages/ca.json`. Server components use `getTranslations()`; client components use `useTranslations()`. Error message keys in `contactSchema` (e.g. `'errors.name.tooShort'`) map directly to translation keys and are resolved in the form component.
@@ -93,8 +102,8 @@ Hooks live in `src/hooks/` (`useContactSubmit`, `useReducedMotion`).
 Animations use [Motion](https://motion.dev) (`motion/react`), not CSS keyframes. The
 previous scroll-driven pattern relied on `animation-timeline: view()`, which Firefox
 does not support, so those reveals never ran there. The keyframes left in
-`src/app/globals.css` are the services ticker marquee and the four hero aperture
-ones, which belong to the first paint (see "The hero hold").
+`src/app/globals.css` are the services ticker marquee and the hero entrance (the
+aperture and the copy), which belongs to the first paint (see "The hero hold").
 
 `MotionProvider` (mounted in `src/app/[locale]/layout.tsx`) wraps the app in
 `LazyMotion` with `domAnimation` and `strict`. **Use `m.*`, never `motion.*`**:
@@ -120,7 +129,8 @@ Button hover/press is not a Motion primitive: it lives in the base of
 Anything that clips while it moves (`RevealItem`, `MaskReveal`, `SequenceMask`,
 `HeroBands`) has to stop clipping when the move lands: Motion leaves its last frame
 in place, and a mask that stays on shears tall glyphs and cuts the glows callers
-hang off the revealed element. `useUnclip` is the shared switch.
+hang off the revealed element. `useUnclip` is the shared switch; `HeroBands`, which
+is CSS, gets the same from a mask animation that only fills backwards.
 
 Motion serializes each `initial` state into the server HTML as an inline style, and
 with scripts off nothing runs to clear it. Every primitive that ships hidden carries
@@ -165,33 +175,34 @@ half costs no bytes: a lazy image that is never laid out never loads.
 
 #### The hero hold
 
-The hero aperture is the one entrance that is CSS and not Motion, because it belongs
-to the first paint: driven from JS it would only start at hydration, and until the
-bundle landed the photo band would sit frozen, which reads as a page that failed.
-Every layer runs off `--hero-open` (see `globals.css`) and carries its resolved state
-as its base style, so `motion-reduce` and a visitor with no JS both land on the
-finished hero.
+The hero entrance is the one that is CSS and not Motion, because it belongs to the
+first paint: driven from JS it would only start at hydration, and until the bundle
+landed the photo band would sit frozen, which reads as a page that failed. The copy
+(`HeroBands`, `HeroPunch`, `HeroFade`) was on Motion once, and on a slow phone it
+arrived seconds after the photo and pushed the LCP to ~6s. Every layer runs off the
+`--hero-*` tokens (see `globals.css`) and carries its resolved state as its base
+style, so `motion-reduce` and a visitor with no JS both land on the finished hero;
+each element sets its own `animation-delay`.
 
 Because it starts on style resolution alone, it can spend its whole travel on an
 empty frame and be over before the photo arrives. So it is paused, via
 `data-hero-hold` on `<html>`, until the photo can be painted. There are **two ways
 into a hero page** and both need the hold. Each one has its own implementation, both
 in `sections/hero/hold.ts`: the inline script (`HERO_HOLD_SCRIPT`) and
-`holdUntilDecoded`. They share the attribute, the 4s stall budget and the `heroHeld`
+`holdUntilDecoded`. They share the attribute, the 2.5s stall budget and the `heroHeld`
 expando, so a change to one has to be mirrored in the other.
 
 | Entry | Arms the hold | Why the other one cannot do it |
 |---|---|---|
 | Cold document | the script, at parse | An effect only runs at hydration, long after the first paint. |
-| Client navigation | `HeroHoldProvider` layout effect, calling `holdUntilDecoded` | A `<script>` only executes when the parser reaches it. React creates the node without running it, and dev-warns. |
+| Client navigation | `HeroHold` layout effect, calling `holdUntilDecoded` | A `<script>` only executes when the parser reaches it. React creates the node without running it, and dev-warns. |
 
-On a cold load the provider also runs `holdUntilDecoded` when it hydrates. If the
-script has already released, the expando makes it release at once; if the hold is
-still in flight, it joins the script's release (the `heroRelease` expando, or
-`window.__rauxaHeroHold` before `DOMContentLoaded`) instead of arming a second
-`decode()` and stall timer. A second timer would count from hydration, and in a stall
-the copy would then land seconds after the photo. The script's release runs once, so
-a `decode()` landing after the stall cannot lift a later page's hold.
+On a cold load `HeroHold` also runs `holdUntilDecoded` when it hydrates. If the
+script has already released, the expando makes it do nothing; if the hold is still in
+flight (the `heroRelease` expando, or `window.__rauxaHeroHold` before
+`DOMContentLoaded`), it leaves the release to the script instead of arming a second
+`decode()` and stall timer, which would count from hydration. The script's release
+runs once, so a `decode()` landing after the stall cannot lift a later page's hold.
 
 The script lives in the root layout, not in the hero, because Next does not
 re-render layouts across a client navigation; move it back into `HeroAperture` and
@@ -205,12 +216,11 @@ re-pause an animation already halfway through. An expando rather than an attribu
 because the script runs before hydration and React treats an unexpected attribute as
 a mismatch.
 
-The attribute only reaches the CSS layers, and the copy animates on Motion, so
-`HeroHoldProvider` (in `HeroSection`, wrapping both halves) publishes the same state
-through context. `HeroBands` and `HeroFade` hold their `animate` target equal to
-`initial` while it is set, which is what keeps the words and the photo on one beat.
-The context starts held and defaults to *not* held outside a provider, so those
-primitives still animate if they are ever used away from a hero.
+Every animated layer of the copy carries `data-hero-open` too, so the same rule
+pauses it and the words and the photo start on one beat. The punch's halo animates
+from an opacity of 0.01, never 0: LCP records an element at its first paint, and a
+halo first painted at ignition, unclipped and full size, became the page's LCP a
+second after the entrance.
 
 ### Contact form flow
 

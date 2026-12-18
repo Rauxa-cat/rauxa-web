@@ -2,7 +2,7 @@ import { cn } from '@/lib/utils';
 import { ParallaxScene } from '@/components/motion/Parallax';
 import { HeroBackground } from './HeroBackground';
 import { HeroContent } from './HeroContent';
-import { HeroHoldProvider } from './HeroHold';
+import { HeroHold } from './HeroHold';
 import type { HeroSectionProps } from './types';
 
 export function HeroSection({
@@ -23,16 +23,15 @@ export function HeroSection({
           className,
         )}
       >
-        <HeroHoldProvider>
-          <HeroBackground src={backgroundImage} alt={backgroundAlt} />
-          <HeroContent
-            eyebrow={eyebrow}
-            bands={bands}
-            subtitle={subtitle}
-            ctas={ctas}
-            className={contentClassName}
-          />
-        </HeroHoldProvider>
+        <HeroHold />
+        <HeroBackground src={backgroundImage} alt={backgroundAlt} />
+        <HeroContent
+          eyebrow={eyebrow}
+          bands={bands}
+          subtitle={subtitle}
+          ctas={ctas}
+          className={contentClassName}
+        />
       </ParallaxScene>
     </section>
   );

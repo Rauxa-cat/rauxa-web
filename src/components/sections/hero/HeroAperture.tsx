@@ -28,7 +28,8 @@ export function HeroAperture({
             src={src}
             alt={alt}
             fill
-            priority={priority}
+            preload={priority}
+            fetchPriority={priority ? 'high' : undefined}
             sizes="100vw"
             data-hero-photo=""
             data-hero-open
