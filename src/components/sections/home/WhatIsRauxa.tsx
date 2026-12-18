@@ -33,8 +33,8 @@ export async function WhatIsRauxa() {
       />
 
       <RevealList className="mt-16 border-t border-foreground/15 md:mt-20">
-        {SERVICE_IDS.map((service, i) => (
-          <ServiceRow key={service} service={service} position={i} />
+        {SERVICE_IDS.map((service) => (
+          <ServiceRow key={service} service={service} />
         ))}
       </RevealList>
 

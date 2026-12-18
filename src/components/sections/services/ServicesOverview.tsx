@@ -25,13 +25,8 @@ export async function ServicesOverview() {
       />
 
       <RevealList className="border-t border-foreground/15">
-        {SERVICE_IDS.map((service, i) => (
-          <ServiceRow
-            key={service}
-            service={service}
-            position={i}
-            size="large"
-          />
+        {SERVICE_IDS.map((service) => (
+          <ServiceRow key={service} service={service} size="large" />
         ))}
       </RevealList>
     </SectionShell>
