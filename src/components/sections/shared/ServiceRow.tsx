@@ -6,23 +6,20 @@ import { ParallaxLayer } from '@/components/motion/Parallax';
 import { ServiceRequestTrigger } from '@/components/service-request/ServiceRequestTrigger';
 import type { ServiceId } from '@/lib/content/services';
 import { ActiveBar } from './ActiveBar';
-import { RowIndex } from './RowIndex';
 
 type ServiceRowSize = 'compact' | 'large';
 
 const SIZES: Record<
   ServiceRowSize,
-  { row: string; index: string; title: string; text: string }
+  { row: string; title: string; text: string }
 > = {
   compact: {
     row: 'py-6 transition-[min-height] duration-300 md:min-h-30 md:py-0 md:group-hover:min-h-40',
-    index: 'text-lg md:w-14 md:text-[22px]',
     title: 'text-[clamp(1.75rem,4.5vw,3.25rem)] leading-none',
     text: 'text-sm leading-[1.72] md:w-90',
   },
   large: {
     row: 'py-10 md:py-12',
-    index: 'text-xl md:w-16 md:text-2xl',
     title: 'text-[clamp(2rem,3.6vw,3rem)] leading-[1.05]',
     text: 'text-base leading-[1.7] md:w-80',
   },
@@ -30,11 +27,9 @@ const SIZES: Record<
 
 export async function ServiceRow({
   service,
-  position,
   size = 'compact',
 }: {
   service: ServiceId;
-  position: number;
   size?: ServiceRowSize;
 }) {
   const t = await getTranslations('services');
@@ -63,20 +58,15 @@ export async function ServiceRow({
       >
         <ActiveBar />
         <div className="flex min-w-0 flex-1 flex-col gap-2 md:flex-row md:items-center md:gap-8">
-          <div className="flex items-baseline gap-4 md:contents">
-            <RowIndex className={s.index}>
-              {String(position + 1).padStart(2, '0')}
-            </RowIndex>
-            <h3
-              id={id('title')}
-              className={cn(
-                'min-w-0 flex-1 font-normal text-foreground transition-colors duration-300 group-hover:text-primary group-hover:[text-shadow:0_0_60px_--alpha(var(--color-primary)/50%)]',
-                s.title,
-              )}
-            >
-              {t(`items.${service}.title`)}
-            </h3>
-          </div>
+          <h3
+            id={id('title')}
+            className={cn(
+              'min-w-0 flex-1 font-normal text-foreground transition-colors duration-300 group-hover:text-primary group-hover:[text-shadow:0_0_60px_--alpha(var(--color-primary)/50%)]',
+              s.title,
+            )}
+          >
+            {t(`items.${service}.title`)}
+          </h3>
           <div id={id('text')} className={cn('md:shrink-0', s.text)}>
             <p className="font-medium text-foreground/85">
               {t(`items.${service}.tagline`)}
