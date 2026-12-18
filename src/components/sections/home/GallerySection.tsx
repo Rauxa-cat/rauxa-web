@@ -70,10 +70,9 @@ export async function GallerySection() {
   const figure = (
     item: (typeof GALLERY_STRIP)[number],
     dims: Dims,
-    i: number,
   ): GalleryFigure => ({
     id: item.id,
-    alt: t('imageAlt', { n: i + 1 }),
+    alt: t(`alts.${item.id}`),
     ...dims,
   });
 
@@ -96,8 +95,8 @@ export async function GallerySection() {
 
       <GalleryStrip
         label={t('stripLabel')}
-        mobile={GALLERY_STRIP.map((item, i) => figure(item, item.m, i))}
-        desktop={GALLERY_STRIP.map((item, i) => figure(item, item.d, i))}
+        mobile={GALLERY_STRIP.map((item) => figure(item, item.m))}
+        desktop={GALLERY_STRIP.map((item) => figure(item, item.d))}
       />
     </SectionShell>
   );

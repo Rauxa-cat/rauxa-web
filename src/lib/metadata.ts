@@ -50,7 +50,7 @@ export async function generatePageMetadata({
     ? t('ogTitle')
     : absoluteTitle
       ? title
-      : `${title} — ${tSite('siteName')}`;
+      : `${title} · ${tSite('siteName')}`;
   const ogDescription = t.has('ogDescription')
     ? t('ogDescription')
     : description;
