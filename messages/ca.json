@@ -1,16 +1,16 @@
 {
   "metadata": {
     "siteName": "RAUXA",
-    "title": "RAUXA — Experiències gastronòmiques i culturals a Barcelona",
+    "title": "RAUXA · Experiències gastronòmiques i culturals a Barcelona",
     "description": "Rauxa és una comunitat gastronòmica i cultural que crea experiències on la gastronomia, la música i l'art es troben. Barcelona.",
     "home": {
-      "title": "RAUXA — Experiències gastronòmiques i culturals a Barcelona",
-      "description": "Rauxa crea experiències úniques on gastronomia, música i art es troben. Comunitat cultural a Barcelona."
+      "title": "RAUXA · Experiències gastronòmiques i culturals a Barcelona",
+      "description": "RAUXA crea experiències a Barcelona on la gastronomia, la música i l'art es troben. I a Sant Cugat del Vallès, el restaurant RAUXA LAB."
     },
     "services": {
-      "title": "Serveis",
+      "title": "Esdeveniments gastronòmics a Barcelona",
       "description": "RAUXA crea shows de postres, col·laboracions gastronòmiques, organització d'esdeveniments i càtering. Propostes úniques on gastronomia, música i art es troben.",
-      "ogTitle": "Serveis — RAUXA",
+      "ogTitle": "Serveis · RAUXA",
       "ogDescription": "Show de les postres, col·laboracions, organització d'esdeveniments i càtering."
     },
     "lab": {

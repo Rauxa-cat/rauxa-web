@@ -10,7 +10,7 @@ import { NotFoundSection } from '@/components/sections/not-found/NotFoundSection
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('notFound');
   const tMeta = await getTranslations('metadata');
-  return { title: `${t('metadata')} — ${tMeta('siteName')}` };
+  return { title: `${t('metadata')} · ${tMeta('siteName')}` };
 }
 
 // Reached only by paths the proxy skips (anything with a dot), so it has no

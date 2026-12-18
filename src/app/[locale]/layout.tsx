@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     metadataBase: new URL(BASE_URL),
     title: {
       default: t('title'),
-      template: `%s — ${t('siteName')}`,
+      template: `%s · ${t('siteName')}`,
     },
     description: t('description'),
     openGraph: {
