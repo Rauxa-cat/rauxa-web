@@ -14,13 +14,13 @@ import { getConsent } from '@/lib/consent/server';
 import { needsGtm } from '@/lib/consent/consent';
 
 const rauxaPrimary = localFont({
-  src: './fonts/AlfredinoSemirounded.ttf',
+  src: './fonts/AlfredinoSemirounded.woff2',
   variable: '--font-rauxa-primary',
   display: 'swap',
 });
 
 const rauxaSecondary = localFont({
-  src: './fonts/VT323-Regular.ttf',
+  src: './fonts/VT323-Regular.woff2',
   variable: '--font-rauxa-secondary',
   display: 'swap',
 });
