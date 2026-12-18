@@ -110,7 +110,18 @@
       "eyebrow": "GALERIA",
       "title": "Així viu",
       "titleHighlight": "RAUXA",
-      "imageAlt": "Experiència RAUXA, fotografia {n}",
+      "alts": {
+        "_MG_4199": "Canelobre de plata entre dues safates de canapès sobre unes estovalles blaves",
+        "_MG_4011": "Un cuiner escampa un ingredient sobre una fregidora durant un esdeveniment de RAUXA",
+        "_MG_4016": "Mans amb guants negres acaben amb salsa taronja unes torrades de tàrtar",
+        "_MG_4125": "Mossegades amb forma d'oliva sobre branques d'olivera en una safata blanca",
+        "_MG_4280": "Un cuiner dibuixa amb salsa vermella sobre les estovalles durant el show de les postres",
+        "_MG_4268": "Un convidat amb abric camel tasta una torrada al costat de la taula de canapès",
+        "_MG_4555": "Una convidada mostra una targeta de RAUXA sobre un plat amb un tros de pastís",
+        "_MG_4129": "Dues convidades conversen i riuen durant un esdeveniment de RAUXA",
+        "_MG_4137": "Un DJ punxa vinils durant una sessió de música en un esdeveniment de RAUXA",
+        "_MG_4501": "Targetes de visita de RAUXA escampades sobre unes estovalles blaves"
+      },
       "stripLabel": "Tira de fotografies de RAUXA"
     }
   },

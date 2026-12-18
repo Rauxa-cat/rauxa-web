@@ -110,7 +110,18 @@
       "eyebrow": "GALERÍA",
       "title": "Así vive",
       "titleHighlight": "RAUXA",
-      "imageAlt": "Experiencia RAUXA, fotografía {n}",
+      "alts": {
+        "_MG_4199": "Candelabro de plata entre dos bandejas de canapés sobre un mantel azul",
+        "_MG_4011": "Un cocinero espolvorea un ingrediente sobre una freidora durante un evento de RAUXA",
+        "_MG_4016": "Manos con guantes negros terminan con salsa naranja unas tostas de tartar",
+        "_MG_4125": "Bocados con forma de aceituna sobre ramas de olivo en una bandeja blanca",
+        "_MG_4280": "Un cocinero dibuja con salsa roja sobre el mantel durante el show del postre",
+        "_MG_4268": "Un invitado con abrigo camel prueba una tosta junto a la mesa de canapés",
+        "_MG_4555": "Una invitada muestra una tarjeta de RAUXA sobre un plato con un trozo de pastel",
+        "_MG_4129": "Dos invitadas conversan y ríen durante un evento de RAUXA",
+        "_MG_4137": "Un DJ pincha vinilos durante una sesión de música en un evento de RAUXA",
+        "_MG_4501": "Tarjetas de visita de RAUXA esparcidas sobre un mantel azul"
+      },
       "stripLabel": "Tira de fotografías de RAUXA"
     }
   },
