@@ -77,8 +77,9 @@ const sizeOf = ({ w, h }: Viewport) => {
   return { width, height: width / CARD.ratio, step: width * STEP_RATIO };
 };
 
-// The 800px variant is deliberate: blurring the 1600px one costs on every
-// frame for detail the blur throws away.
+// Blurred and faint, a backdrop shows no detail a thumbnail lacks, so it asks
+// for one: at full width the ten of them weighed ~500 KB, and on a slow
+// connection the browser fetches them alongside the hero photo.
 function BackdropLayer({
   item,
   index,
@@ -101,7 +102,7 @@ function BackdropLayer({
         src={galleryImage(item.id, 800)}
         alt=""
         fill
-        sizes="100vw"
+        sizes="64px"
         className="object-cover blur-[26px] saturate-[0.7]"
       />
     </m.div>
