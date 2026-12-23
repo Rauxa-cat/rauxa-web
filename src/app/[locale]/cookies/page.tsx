@@ -11,14 +11,12 @@ import { BrowserLinks } from '@/components/sections/cookies/BrowserLinks';
 import { CookieSettingsButton } from '@/components/consent/CookieSettingsButton';
 import { buttonVariants } from '@/components/ui/button';
 import { COOKIE_GROUPS } from '@/lib/content/cookies';
-import { COVERMANAGER } from '@/lib/content/lab';
 import { META } from '@/lib/content/meta';
 
 const GROUP_POLICY: Partial<
   Record<(typeof COOKIE_GROUPS)[number]['key'], string>
 > = {
   advertising: META.cookiesUrl,
-  booking: COVERMANAGER.cookiesUrl,
 };
 
 export async function generateMetadata({

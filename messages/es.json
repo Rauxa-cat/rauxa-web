@@ -290,9 +290,7 @@
       "titleHighlight": "mesa",
       "description": "Elige el día, la hora y cuántos seréis.",
       "frameTitle": "Reserva de mesa en RAUXA LAB",
-      "openExternal": "Reservar en una pestaña nueva",
-      "consentNotice": "Las reservas se gestionan a través de CoverManager, que utiliza cookies propias y de terceros (Google, New Relic y Stripe). Al pulsar «Reservar», aceptas esas cookies y el motor de reservas se carga solo en esta visita a la página, sin guardar tu elección. Más información en la <link>política de cookies</link>.",
-      "load": "Reservar"
+      "openExternal": "Reservar en una pestaña nueva"
     },
     "location": {
       "eyebrow": "UBICACIÓN",
@@ -582,7 +580,7 @@
       },
       "booking": {
         "title": "Reservas en RAUXA LAB",
-        "data": "Nombre, apellidos, correo electrónico, teléfono, fecha, hora y número de personas y, si decides indicarlos, comentarios sobre la reserva e intolerancias o alergias alimentarias. Se recogen a través del motor de reservas de CoverManager integrado en la página de RAUXA LAB.",
+        "data": "Nombre, apellidos, correo electrónico, teléfono, fecha, hora y número de personas y, si decides indicarlos, comentarios sobre la reserva e intolerancias o alergias alimentarias. Se recogen a través del motor de reservas de Restial integrado en la página de RAUXA LAB.",
         "purpose": "Gestionar tu reserva y avisarte de cualquier cambio. Los datos sobre alergias e intolerancias solo se utilizan para preparar tu visita.",
         "basis": "La gestión de la reserva que solicitas (art. 6.1.b RGPD) y, para los datos sobre alergias o intolerancias, tu consentimiento explícito al facilitarlos (art. 9.2.a RGPD).",
         "retention": "El tiempo necesario para gestionar la reserva y, después, durante los plazos de prescripción de las responsabilidades que pudieran derivarse."
@@ -616,7 +614,7 @@
       "upstash": "Upstash, Inc. (Estados Unidos). Guarda temporalmente la dirección IP para limitar los envíos de los formularios.",
       "vercel": "Vercel Inc. (Estados Unidos). Aloja el sitio web y proporciona las estadísticas sin cookies.",
       "google": "Google Ireland Limited (Irlanda). Aloja el correo electrónico (Google Workspace) en el que se reciben los mensajes de los formularios. También proporciona Google Analytics 4, que solo se activa si aceptas las cookies de Análisis, y Google Tag Manager, la herramienta que carga Google Analytics 4 y el píxel de Meta. Google Tag Manager solo se carga si aceptas las cookies de Análisis o las de Publicidad; al hacerlo, recibe tu dirección IP y datos técnicos del navegador, pero no instala cookies.",
-      "coverManager": "Restaurant Booking & Distribution Services S.L. (España). Gestiona las reservas de RAUXA LAB. Según sus condiciones, los datos de las reservas también pueden compartirse con otros restaurantes que usan el mismo software, únicamente para detectar reservas duplicadas. Si una reserva requiere tarjeta de garantía, los datos de la tarjeta los trata directamente la pasarela de pago integrada en CoverManager, sin pasar por RAUXA. Puedes consultar su <coverManager>política de privacidad</coverManager>.",
+      "restial": "RESTIAL MANAGER, SL (España). Gestiona las reservas de RAUXA LAB y envía los avisos sobre ellas. Si una reserva requiere tarjeta de garantía, los datos de la tarjeta los trata directamente la pasarela de pago Stripe, sin pasar por RAUXA. Puedes consultar su <restial>política de privacidad</restial>.",
       "meta": "Además, si aceptas las cookies de Publicidad, el píxel envía los datos de tu visita a Meta Platforms Ireland Limited (Irlanda). Meta no actúa como encargado del tratamiento, sino como corresponsable de la recogida y el envío de esos datos y, después, como responsable independiente, tal como se detalla en el apartado «Píxel de Meta». Puedes ejercer tus derechos sobre estos datos ante RAUXA o directamente ante Meta, según su <meta>política de privacidad</meta>."
     },
     "transfers": {
@@ -665,7 +663,7 @@
       "title": "Modificaciones",
       "content": "Podemos modificar esta política para adaptarla a cambios legislativos o en nuestros servicios. Publicaremos cualquier cambio en esta página junto con su fecha de actualización."
     },
-    "lastUpdated": "Última actualización: 14 de diciembre de 2026"
+    "lastUpdated": "Última actualización: 23 de diciembre de 2026"
   },
   "cookies": {
     "title": "Política de Cookies",
@@ -688,6 +686,13 @@
           "theme": "Recuerda el tema de color (claro, oscuro o el del sistema) que has elegido con el selector."
         }
       },
+      "booking": {
+        "title": "Técnicas: motor de reservas de RAUXA LAB",
+        "content": "La página de RAUXA LAB integra el motor de reservas de Restial. Al cargarse no guarda nada en tu navegador. Cuando completas una reserva, puede guardar en su propio dominio la cookie siguiente, necesaria para mostrarte la confirmación, por lo que no requiere tu consentimiento.",
+        "cookies": {
+          "restialBooking": "Permite mostrarte la confirmación de la reserva que acabas de hacer."
+        }
+      },
       "analytics": {
         "title": "Análisis: Google Analytics",
         "content": "Solo se instalan si aceptas las cookies de Análisis. Las utiliza Google Analytics 4, que nos permite conocer de forma estadística cuántas personas visitan el sitio y cómo lo usan. Google Analytics conserva estos datos durante 14 meses y después los elimina.",
@@ -704,16 +709,6 @@
           "fbc": "Guarda el identificador del anuncio en el que has hecho clic para atribuirle tu visita.",
           "fr": "Permite a Meta relacionar tu visita con tu cuenta de Facebook o Instagram, si ya tienes esta cookie en el navegador."
         }
-      },
-      "booking": {
-        "title": "Análisis: motor de reservas de RAUXA LAB",
-        "content": "La página de RAUXA LAB integra el motor de reservas de CoverManager, que se carga si aceptas Análisis o, si no, al pulsar «Reservar», solo en esa visita a la página y sin que se guarde tu elección. Al cargarse, CoverManager y los servicios que integra, la pasarela de pago Stripe y la herramienta de monitorización New Relic, guardan los siguientes datos en sus propios dominios y bajo su responsabilidad. El motor carga además Google Tag Manager y Google Analytics por cuenta de CoverManager. Más información en la <link>política de cookies de CoverManager</link>.",
-        "cookies": {
-          "coverManagerSession": "Mantiene la sesión del proceso de reserva.",
-          "newRelic": "Mide el rendimiento técnico y los errores del motor de reservas.",
-          "stripe": "Ayuda a prevenir el fraude en los pagos con tarjeta.",
-          "stripeSession": "Completa la prevención del fraude durante la sesión de pago."
-        }
       }
     },
     "table": {
@@ -725,39 +720,34 @@
     "owner": {
       "own": "Propia (RAUXA)",
       "google": "Propia (gestionada por Google)",
-      "coverManager": "Tercero (CoverManager)",
-      "stripe": "Tercero (Stripe)",
-      "newRelic": "Tercero (New Relic)",
+      "restial": "Tercero (Restial)",
       "meta": "Propia (gestionada por Meta)",
       "metaThirdParty": "Tercero (Meta)"
     },
     "storage": {
-      "local": "Almacenamiento local",
-      "session": "Almacenamiento de sesión"
+      "local": "Almacenamiento local"
     },
     "duration": {
       "months12": "12 meses",
       "years2": "2 años",
-      "days14": "14 días",
-      "hours4": "4 horas como máximo",
-      "tab": "Hasta cerrar la pestaña",
+      "hours24": "24 horas",
       "untilDeleted": "Hasta que lo elimines",
       "days90": "90 días"
     },
     "consent": {
       "title": "Cambiar o retirar tu consentimiento",
-      "content": "Guardamos tu elección durante 12 meses, tanto si aceptas como si rechazas. Puedes cambiarla o retirarla en cualquier momento desde «Configurar cookies», en el pie de página o en el botón siguiente. Si retiras el consentimiento, eliminamos las cookies propias de la categoría que rechazas y recargamos la página. La cookie fr de Meta y las del motor de reservas están en dominios de terceros, por lo que solo puedes eliminarlas desde tu navegador, como se explica a continuación.",
+      "content": "Guardamos tu elección durante 12 meses, tanto si aceptas como si rechazas. Puedes cambiarla o retirarla en cualquier momento desde «Configurar cookies», en el pie de página o en el botón siguiente. Si retiras el consentimiento, eliminamos las cookies propias de la categoría que rechazas y recargamos la página. La cookie fr de Meta y la del motor de reservas están en dominios de terceros, por lo que solo puedes eliminarlas desde tu navegador, como se explica a continuación.",
       "button": "Configurar cookies"
     },
     "transfers": {
       "title": "Transferencias internacionales",
-      "content": "Google, Meta, Stripe y New Relic pueden tratar en Estados Unidos los datos que obtienen a través de estas cookies. Las cuatro empresas están adheridas al Marco de Privacidad de Datos UE-EE. UU. (EU-U.S. Data Privacy Framework), que la Comisión Europea reconoce como garantía de un nivel de protección adecuado."
+      "content": "Google y Meta pueden tratar en Estados Unidos los datos que obtienen a través de estas cookies. Las dos empresas están adheridas al Marco de Privacidad de Datos UE-EE. UU. (EU-U.S. Data Privacy Framework), que la Comisión Europea reconoce como garantía de un nivel de protección adecuado."
     },
     "browser": {
       "title": "Cómo eliminar o bloquear las cookies desde el navegador",
       "content": "Desde la configuración de tu navegador puedes eliminar las cookies ya instaladas, incluidas las de terceros, y bloquear las nuevas. Si bloqueas las cookies técnicas, es posible que el sitio no recuerde tu idioma ni tu elección sobre las cookies. Consulta la ayuda de tu navegador:"
     },
-    "lastUpdated": "Última actualización: 14 de diciembre de 2026"
+    "lastUpdated": "Última actualización: 23 de diciembre de 2026"
   },
   "legal-notice": {
     "title": "Aviso Legal",
@@ -826,7 +816,7 @@
         },
         "analytics": {
           "title": "Análisis",
-          "description": "Nos permiten medir las visitas y el uso de la web con Google Analytics. También las utilizan el motor de reservas de CoverManager y su monitorización técnica con New Relic."
+          "description": "Nos permiten medir las visitas y el uso de la web con Google Analytics."
         },
         "advertising": {
           "title": "Publicidad",

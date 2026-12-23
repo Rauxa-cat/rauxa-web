@@ -2,7 +2,7 @@ export const CONSENT_COOKIE = 'rauxa_consent';
 
 // Bump it when the categories or the vendors behind them change: a stored
 // choice with another version counts as undecided and the banner comes back.
-export const CONSENT_VERSION = 2;
+export const CONSENT_VERSION = 3;
 
 export const CONSENT_MAX_AGE = 60 * 60 * 24 * 365;
 

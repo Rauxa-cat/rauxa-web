@@ -1,9 +1,10 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import { LAB } from '@/lib/content/lab';
+import { NOJS } from '@/lib/motion';
 import { SectionHeader } from '../shared/SectionHeader';
 import { SectionShell } from '../shared/SectionShell';
 import { ArrowIcon } from '@/components/icons/ArrowIcon';
-import { BookingGate } from './BookingGate';
+import { BookingFrame } from './BookingFrame';
 
 export async function LabBooking() {
   const [t, locale] = await Promise.all([
@@ -31,9 +32,8 @@ export async function LabBooking() {
             description={<p>{t('description')}</p>}
           />
 
-          {/* Also the way in when the frame cannot book: CoverManager runs on
-              its own scripts and cookies, which the visitor's browser may block
-              inside a third-party frame. */}
+          {/* Also the way in without scripts, or when the visitor's browser
+              blocks the third-party frame. */}
           <a
             href={bookingUrl}
             target="_blank"
@@ -45,17 +45,10 @@ export async function LabBooking() {
           </a>
         </div>
 
-        {/* No frame of our own: when embedded, the booking page draws its own
-            white rounded panel on a transparent body. From an iframe 768px wide
-            that panel is 740px and centers itself, so the frame takes the full
-            row: narrowing it below 768px flips the page to its phone layout. */}
-        <div className="-mx-6 mt-12 md:mx-0 md:mt-16">
-          {/* Heights of the first step at each width, so the section does
-              not jump when the resizer takes over. */}
-          <BookingGate
-            src={bookingUrl}
-            frameClassName="h-[740px] md:h-[566px]"
-          />
+        {/* Edge to edge on a phone: the booking page has its own margins.
+            Without scripts the panel stays empty, so it is hidden. */}
+        <div className="-mx-6 mt-12 md:mx-0 md:mt-16" {...NOJS.hide}>
+          <BookingFrame />
         </div>
       </div>
     </SectionShell>

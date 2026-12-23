@@ -1,15 +1,10 @@
-import { hasLocale } from 'next-intl';
-import { routing } from '@/i18n/routing';
+const RESTIAL_SITE = 'https://rauxa-lab.restial.es';
 
-const BOOKING_LANGUAGE = {
-  es: 'spanish',
-  ca: 'catalan',
-} satisfies Record<(typeof routing.locales)[number], string>;
-
-// Spanish in both locales: CoverManager publishes no Catalan version.
-export const COVERMANAGER = {
-  privacyUrl: 'https://www.covermanager.com/es/politica-de-privacidad',
-  cookiesUrl: 'https://www.covermanager.com/es/politica-de-cookies',
+// The booking engine. `location` is the restaurant's slug in Restial.
+export const RESTIAL = {
+  location: 'rauxa-lab',
+  embedUrl: `${RESTIAL_SITE}/embed.js`,
+  privacyUrl: 'https://restial.es/legal/privacidad',
 };
 
 const ADDRESS = {
@@ -42,9 +37,5 @@ export const LAB = {
   ],
   anchors: { menu: 'carta', booking: 'reservar', location: 'ubicacion' },
   bookingUrl: (locale: string) =>
-    `https://www.covermanager.com/reserve/module_restaurant/restaurante-rauxa-lab/${
-      BOOKING_LANGUAGE[
-        hasLocale(routing.locales, locale) ? locale : routing.defaultLocale
-      ]
-    }`,
+    `${RESTIAL_SITE}/${RESTIAL.location}/book?lang=${locale}`,
 };

@@ -8,7 +8,7 @@ import {
   LegalSection,
 } from '@/components/sections/shared/LegalSection';
 import { CompanyInfo } from '@/components/sections/shared/CompanyInfo';
-import { COVERMANAGER } from '@/lib/content/lab';
+import { RESTIAL } from '@/lib/content/lab';
 import { CONTACT } from '@/lib/content/contact';
 import { META } from '@/lib/content/meta';
 
@@ -27,7 +27,7 @@ const RECIPIENTS = [
   { name: 'Upstash', key: 'upstash' },
   { name: 'Vercel', key: 'vercel' },
   { name: 'Google', key: 'google' },
-  { name: 'CoverManager', key: 'coverManager' },
+  { name: 'Restial', key: 'restial' },
 ] as const;
 
 const RIGHTS = [
@@ -60,9 +60,9 @@ export default async function PrivacyPage() {
         {chunks}
       </Link>
     ),
-    coverManager: (chunks: React.ReactNode) => (
+    restial: (chunks: React.ReactNode) => (
       <a
-        href={COVERMANAGER.privacyUrl}
+        href={RESTIAL.privacyUrl}
         target="_blank"
         rel="noopener noreferrer"
         className={LEGAL_LINK}
