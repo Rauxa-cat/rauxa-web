@@ -20,7 +20,7 @@ const pageConfig: Record<
     priority: 0.8,
   },
   '/rauxa-lab': {
-    lastModified: '2026-12-18',
+    lastModified: '2026-12-23',
     changeFrequency: 'monthly',
     priority: 0.8,
   },
@@ -35,12 +35,12 @@ const pageConfig: Record<
     priority: 0.8,
   },
   '/privacy': {
-    lastModified: '2026-12-18',
+    lastModified: '2026-12-23',
     changeFrequency: 'yearly',
     priority: 0.3,
   },
   '/cookies': {
-    lastModified: '2026-12-18',
+    lastModified: '2026-12-23',
     changeFrequency: 'yearly',
     priority: 0.3,
   },

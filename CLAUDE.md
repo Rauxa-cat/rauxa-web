@@ -370,7 +370,7 @@ rejects. Nothing is stored on the server. It is written from script and then set
 `POST /api/consent`, because Safari caps a cookie written from script at 7 days. A stored `version` other than `CONSENT_VERSION`
 counts as undecided, so bumping it brings the banner back for everyone.
 
-There are three categories: Técnicas (always on), Análisis (GA4, CoverManager, New Relic)
+There are three categories: Técnicas (always on), Análisis (GA4)
 and Publicidad (the Meta pixel, ID `3413170595498738`, with URL-based conversions only).
 There are no Google Ads conversions or remarketing, and consent must not be asked for a
 purpose that does not exist. A new tag or category means its cookies in the policy, the
@@ -397,12 +397,13 @@ privacy policy's recipients and transfers, and a bumped `CONSENT_VERSION`.
   requires; keep them equal. The dialog's three buttons share a variant too. Both openers
   outside the banner (footer, `/cookies`) are `CookieSettingsButton`. The banner and those
   buttons carry `NOJS.hide`: without scripts there is no choice to make.
-- **Booking engine.** CoverManager's iframe on `/rauxa-lab` sets cookies that are not
-  technical (CoverManager, New Relic), so `BookingGate` only mounts it under Análisis, read
-  from `useConsent()`. The provider is seeded from the cookie on the server, so a visitor who
-  granted it gets the iframe in the HTML. Otherwise it shows a notice and a «Reservar» button
-  that loads the frame for that page view only, without touching `rauxa_consent`. Without JS
-  the panel is hidden (`NOJS.hide`) and the external CoverManager link stays the way to book.
+- **Booking engine.** Restial's booking frame on `/rauxa-lab` stores nothing when it loads and
+  brings no third parties, so it needs no category and mounts for everyone (`BookingFrame`).
+  Restial's `embed.js` creates the iframe and resizes it. Restial only lets the origins listed
+  in its dashboard frame the page (Motor web, «Insertar en tu web»), so previews and localhost
+  get a refused frame; the external link beside the title works everywhere, also without JS. If
+  bookings start asking for a card, Restial loads Stripe in the payment step: review the
+  cookie inventory then.
 - **For the next branch.** Gate anything that needs a category on `useConsent().categories`
   in the client or `getConsent()` on the server.
 - **GTM side.** The GA4 tag requires `analytics_storage` and the Meta pixel the custom type

@@ -1,82 +1,49 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import { cn } from '@/lib/utils';
+import { useRef } from 'react';
+import Script from 'next/script';
+import { useLocale, useTranslations } from 'next-intl';
+import { RESTIAL } from '@/lib/content/lab';
 
-type BookingFrameProps = {
-  src: string;
-  title: string;
-  className?: string;
-  focusOnMount?: boolean;
-};
+declare global {
+  interface Window {
+    RestialBooking?: { mount(element: HTMLElement | null): void };
+  }
+}
 
-// CoverManager ships iframe-resizer's child script (v3) in its booking page,
-// so the host half is all it takes for the frame to follow each booking step
-// instead of scrolling inside itself. v5 no longer talks to that child.
-export function BookingFrame({
-  src,
-  title,
-  className,
-  focusOnMount = false,
-}: BookingFrameProps) {
-  const ref = useRef<HTMLIFrameElement>(null);
-
-  // Mounted by a click on the button it replaces, which takes focus with it.
-  useEffect(() => {
-    if (focusOnMount) ref.current?.focus({ preventScroll: true });
-  }, [focusOnMount]);
-
-  useEffect(() => {
-    const iframe = ref.current;
-    if (!iframe) return;
-
-    let cancelled = false;
-    let detach: (() => void) | undefined;
-
-    let height = iframe.offsetHeight;
-
-    // Picking a time in the slot list, which runs past 2000px on a phone, swaps
-    // it for a form a fraction of that height. The page keeps its scroll, so
-    // the form would sit above the viewport and the visitor would be left
-    // looking at the section below.
-    const followShrink = () => {
-      const shrank = iframe.offsetHeight < height;
-      height = iframe.offsetHeight;
-      const { top, bottom } = iframe.getBoundingClientRect();
-      if (!shrank || top >= 0 || bottom >= window.innerHeight) return;
-
-      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      iframe.scrollIntoView({
-        block: 'start',
-        behavior: reduce ? 'auto' : 'smooth',
-      });
-    };
-
-    import('iframe-resizer').then(({ iframeResize }) => {
-      if (cancelled) return;
-      const [frame] = iframeResize({ onResized: followShrink }, iframe);
-      detach = () => frame.iFrameResizer.removeListeners();
-    });
-
-    return () => {
-      cancelled = true;
-      detach?.();
-    };
-  }, [src]);
+// Restial's embed.js puts the booking iframe inside the div, resizes it to each
+// step and brings the step into view. It only frames on the origins allowed in
+// Restial (Motor web, «Insertar en tu web»): anywhere else, previews and
+// localhost included, the browser refuses the frame.
+export function BookingFrame() {
+  const t = useTranslations('lab.booking');
+  const locale = useLocale();
+  const ref = useRef<HTMLDivElement>(null);
 
   return (
-    // The scheme has to follow the theme: Firefox derives the booking page's
-    // prefers-color-scheme from it, which is what drives the dark half of the
-    // CSS we host in CoverManager. Chrome reads the visitor's OS instead.
-    <iframe
-      ref={ref}
-      src={src}
-      title={title}
-      loading="lazy"
-      className={cn(
-        'block w-full scroll-mt-20 border-0 scheme-light dark:scheme-dark',
-        className,
-      )}
-    />
+    // The booking page is always light, so the panel is white in both themes.
+    // The minimum heights are those of the first step at each width: the
+    // section does not jump when the frame arrives.
+    <div className="min-h-[860px] overflow-hidden bg-white md:min-h-[880px] md:rounded-md lg:min-h-[740px]">
+      <div
+        key={locale}
+        ref={ref}
+        data-restial-booking=""
+        data-location={RESTIAL.location}
+        data-lang={locale}
+        data-title={t('frameTitle')}
+        data-height="740"
+        // Clears the sticky header.
+        data-scroll-offset="80"
+        data-utm-source="rauxa.cat"
+      />
+      {/* onReady also runs on every later mount, when the script is already in
+          the page and no longer scans it by itself. */}
+      <Script
+        key={`script-${locale}`}
+        src={RESTIAL.embedUrl}
+        onReady={() => window.RestialBooking?.mount(ref.current)}
+      />
+    </div>
   );
 }

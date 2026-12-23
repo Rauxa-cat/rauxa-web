@@ -1,15 +1,14 @@
-// Inventoried in Chromium on 2026-11-09: a fresh visit, Análisis granted, and
-// Análisis rejected followed by «Reservar» on /rauxa-lab. Re-run that check
-// whenever a tag is added to GTM or CoverManager changes what its frame loads.
+// Inventoried in Chromium on 2026-11-09: a fresh visit and Análisis granted.
+// The booking engine was checked on 2026-12-23. Re-run that check whenever a tag
+// is added to GTM, or when bookings start asking for a card: Restial then loads
+// Stripe in the payment step, which sets its own cookies.
 export type CookieOwner =
   | 'own'
   | 'google'
   | 'meta'
   | 'metaThirdParty'
-  | 'coverManager'
-  | 'stripe'
-  | 'newRelic';
-export type CookieStorage = 'cookie' | 'local' | 'session';
+  | 'restial';
+export type CookieStorage = 'cookie' | 'local';
 
 export type CookieEntry = {
   name: string;
@@ -44,6 +43,20 @@ export const COOKIE_GROUPS = [
         storage: 'local',
         key: 'theme',
         duration: 'untilDeleted',
+      },
+    ],
+  },
+  {
+    // Loading the frame stores nothing. The cookie is set on Restial's domain
+    // once a booking is made, to show its confirmation page.
+    key: 'booking',
+    cookies: [
+      {
+        name: 'rp_booking',
+        owner: 'restial',
+        storage: 'cookie',
+        key: 'restialBooking',
+        duration: 'hours24',
       },
     ],
   },
@@ -92,39 +105,6 @@ export const COOKIE_GROUPS = [
         storage: 'cookie',
         key: 'fr',
         duration: 'days90',
-      },
-    ],
-  },
-  {
-    key: 'booking',
-    cookies: [
-      {
-        name: 'PHPSESSID',
-        owner: 'coverManager',
-        storage: 'cookie',
-        key: 'coverManagerSession',
-        duration: 'days14',
-      },
-      {
-        name: 'NRBA_SESSION',
-        owner: 'newRelic',
-        storage: 'local',
-        key: 'newRelic',
-        duration: 'hours4',
-      },
-      {
-        name: 'm',
-        owner: 'stripe',
-        storage: 'cookie',
-        key: 'stripe',
-        duration: 'years2',
-      },
-      {
-        name: '_ab, _mf, id',
-        owner: 'stripe',
-        storage: 'session',
-        key: 'stripeSession',
-        duration: 'tab',
       },
     ],
   },

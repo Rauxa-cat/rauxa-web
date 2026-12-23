@@ -290,9 +290,7 @@
       "titleHighlight": "taula",
       "description": "Tria el dia, l'hora i quants sereu.",
       "frameTitle": "Reserva de taula a RAUXA LAB",
-      "openExternal": "Reservar en una pestanya nova",
-      "consentNotice": "Les reserves es gestionen a través de CoverManager, que fa servir cookies pròpies i de tercers (Google, New Relic i Stripe). En prémer «Reservar», acceptes aquestes cookies i el motor de reserves es carrega només en aquesta visita a la pàgina, sense desar la teva elecció. Més informació a la <link>política de cookies</link>.",
-      "load": "Reservar"
+      "openExternal": "Reservar en una pestanya nova"
     },
     "location": {
       "eyebrow": "UBICACIÓ",
@@ -582,7 +580,7 @@
       },
       "booking": {
         "title": "Reserves a RAUXA LAB",
-        "data": "Nom, cognoms, correu electrònic, telèfon, data, hora i nombre de persones i, si decideixes indicar-los, comentaris sobre la reserva i intoleràncies o al·lèrgies alimentàries. Es recullen a través del motor de reserves de CoverManager integrat a la pàgina de RAUXA LAB.",
+        "data": "Nom, cognoms, correu electrònic, telèfon, data, hora i nombre de persones i, si decideixes indicar-los, comentaris sobre la reserva i intoleràncies o al·lèrgies alimentàries. Es recullen a través del motor de reserves de Restial integrat a la pàgina de RAUXA LAB.",
         "purpose": "Gestionar la teva reserva i avisar-te de qualsevol canvi. Les dades sobre al·lèrgies i intoleràncies només s'utilitzen per preparar la teva visita.",
         "basis": "La gestió de la reserva que sol·licites (art. 6.1.b RGPD) i, per a les dades sobre al·lèrgies o intoleràncies, el teu consentiment explícit en facilitar-les (art. 9.2.a RGPD).",
         "retention": "El temps necessari per gestionar la reserva i, després, durant els terminis de prescripció de les responsabilitats que se'n puguin derivar."
@@ -616,7 +614,7 @@
       "upstash": "Upstash, Inc. (Estats Units). Desa temporalment l'adreça IP per limitar els enviaments dels formularis.",
       "vercel": "Vercel Inc. (Estats Units). Allotja el lloc web i proporciona les estadístiques sense cookies.",
       "google": "Google Ireland Limited (Irlanda). Allotja el correu electrònic (Google Workspace) en què es reben els missatges dels formularis. També proporciona Google Analytics 4, que només s'activa si acceptes les cookies d'Anàlisi, i Google Tag Manager, l'eina que carrega Google Analytics 4 i el píxel de Meta. Google Tag Manager només es carrega si acceptes les cookies d'Anàlisi o les de Publicitat; en fer-ho, rep la teva adreça IP i dades tècniques del navegador, però no instal·la cookies.",
-      "coverManager": "Restaurant Booking & Distribution Services S.L. (Espanya). Gestiona les reserves de RAUXA LAB. Segons les seves condicions, les dades de les reserves també es poden compartir amb altres restaurants que utilitzen el mateix programari, únicament per detectar reserves duplicades. Si una reserva requereix targeta de garantia, les dades de la targeta les tracta directament la passarel·la de pagament integrada a CoverManager, sense passar per RAUXA. Pots consultar la seva <coverManager>política de privacitat</coverManager>.",
+      "restial": "RESTIAL MANAGER, SL (Espanya). Gestiona les reserves de RAUXA LAB i envia els avisos sobre elles. Si una reserva requereix targeta de garantia, les dades de la targeta les tracta directament la passarel·la de pagament Stripe, sense passar per RAUXA. Pots consultar la seva <restial>política de privacitat</restial>.",
       "meta": "A més, si acceptes les cookies de Publicitat, el píxel envia les dades de la teva visita a Meta Platforms Ireland Limited (Irlanda). Meta no actua com a encarregat del tractament, sinó com a corresponsable de la recollida i l'enviament d'aquestes dades i, després, com a responsable independent, tal com es detalla a l'apartat «Píxel de Meta». Pots exercir els teus drets sobre aquestes dades davant de RAUXA o directament davant de Meta, segons la seva <meta>política de privacitat</meta>."
     },
     "transfers": {
@@ -665,7 +663,7 @@
       "title": "Modificacions",
       "content": "Podem modificar aquesta política per adaptar-la a canvis legislatius o en els nostres serveis. Publicarem qualsevol canvi en aquesta pàgina juntament amb la seva data d'actualització."
     },
-    "lastUpdated": "Última actualització: 14 de desembre de 2026"
+    "lastUpdated": "Última actualització: 23 de desembre de 2026"
   },
   "cookies": {
     "title": "Política de Cookies",
@@ -688,6 +686,13 @@
           "theme": "Recorda el tema de color (clar, fosc o el del sistema) que has triat amb el selector."
         }
       },
+      "booking": {
+        "title": "Tècniques: motor de reserves de RAUXA LAB",
+        "content": "La pàgina de RAUXA LAB integra el motor de reserves de Restial. En carregar-se no desa res al teu navegador. Quan completes una reserva, pot desar al seu propi domini la cookie següent, necessària per mostrar-te la confirmació, per la qual cosa no requereix el teu consentiment.",
+        "cookies": {
+          "restialBooking": "Permet mostrar-te la confirmació de la reserva que acabes de fer."
+        }
+      },
       "analytics": {
         "title": "Anàlisi: Google Analytics",
         "content": "Només s'instal·len si acceptes les cookies d'Anàlisi. Les utilitza Google Analytics 4, que ens permet conèixer de manera estadística quantes persones visiten el lloc i com l'utilitzen. Google Analytics conserva aquestes dades durant 14 mesos i després les elimina.",
@@ -704,16 +709,6 @@
           "fbc": "Desa l'identificador de l'anunci on has fet clic per atribuir-li la teva visita.",
           "fr": "Permet a Meta relacionar la teva visita amb el teu compte de Facebook o Instagram, si ja tens aquesta cookie al navegador."
         }
-      },
-      "booking": {
-        "title": "Anàlisi: motor de reserves de RAUXA LAB",
-        "content": "La pàgina de RAUXA LAB integra el motor de reserves de CoverManager, que es carrega si acceptes Anàlisi o, si no, en prémer «Reservar», només en aquesta visita a la pàgina i sense que es desi la teva elecció. En carregar-se, CoverManager i els serveis que integra, la passarel·la de pagament Stripe i l'eina de monitoratge New Relic, desen les dades següents als seus propis dominis i sota la seva responsabilitat. El motor carrega a més Google Tag Manager i Google Analytics per compte de CoverManager. Més informació a la <link>política de cookies de CoverManager</link>.",
-        "cookies": {
-          "coverManagerSession": "Manté la sessió del procés de reserva.",
-          "newRelic": "Mesura el rendiment tècnic i els errors del motor de reserves.",
-          "stripe": "Ajuda a prevenir el frau en els pagaments amb targeta.",
-          "stripeSession": "Completa la prevenció del frau durant la sessió de pagament."
-        }
       }
     },
     "table": {
@@ -725,39 +720,34 @@
     "owner": {
       "own": "Pròpia (RAUXA)",
       "google": "Pròpia (gestionada per Google)",
-      "coverManager": "Tercer (CoverManager)",
-      "stripe": "Tercer (Stripe)",
-      "newRelic": "Tercer (New Relic)",
+      "restial": "Tercer (Restial)",
       "meta": "Pròpia (gestionada per Meta)",
       "metaThirdParty": "Tercer (Meta)"
     },
     "storage": {
-      "local": "Emmagatzematge local",
-      "session": "Emmagatzematge de sessió"
+      "local": "Emmagatzematge local"
     },
     "duration": {
       "months12": "12 mesos",
       "years2": "2 anys",
-      "days14": "14 dies",
-      "hours4": "4 hores com a màxim",
-      "tab": "Fins que tanquis la pestanya",
+      "hours24": "24 hores",
       "untilDeleted": "Fins que l'eliminis",
       "days90": "90 dies"
     },
     "consent": {
       "title": "Canviar o retirar el teu consentiment",
-      "content": "Desem la teva elecció durant 12 mesos, tant si acceptes com si rebutges. Pots canviar-la o retirar-la en qualsevol moment des de «Configurar cookies», al peu de pàgina o al botó següent. Si retires el consentiment, eliminem les cookies pròpies de la categoria que rebutges i recarreguem la pàgina. La cookie fr de Meta i les del motor de reserves són en dominis de tercers, per la qual cosa només les pots eliminar des del teu navegador, tal com s'explica a continuació.",
+      "content": "Desem la teva elecció durant 12 mesos, tant si acceptes com si rebutges. Pots canviar-la o retirar-la en qualsevol moment des de «Configurar cookies», al peu de pàgina o al botó següent. Si retires el consentiment, eliminem les cookies pròpies de la categoria que rebutges i recarreguem la pàgina. La cookie fr de Meta i la del motor de reserves són en dominis de tercers, per la qual cosa només les pots eliminar des del teu navegador, tal com s'explica a continuació.",
       "button": "Configurar cookies"
     },
     "transfers": {
       "title": "Transferències internacionals",
-      "content": "Google, Meta, Stripe i New Relic poden tractar als Estats Units les dades que obtenen a través d'aquestes cookies. Les quatre empreses estan adherides al Marc de Privacitat de Dades UE-EUA (EU-U.S. Data Privacy Framework), que la Comissió Europea reconeix com a garantia d'un nivell de protecció adequat."
+      "content": "Google i Meta poden tractar als Estats Units les dades que obtenen a través d'aquestes cookies. Les dues empreses estan adherides al Marc de Privacitat de Dades UE-EUA (EU-U.S. Data Privacy Framework), que la Comissió Europea reconeix com a garantia d'un nivell de protecció adequat."
     },
     "browser": {
       "title": "Com eliminar o bloquejar les cookies des del navegador",
       "content": "Des de la configuració del teu navegador pots eliminar les cookies ja instal·lades, incloses les de tercers, i bloquejar les noves. Si bloqueges les cookies tècniques, és possible que el lloc no recordi el teu idioma ni la teva elecció sobre les cookies. Consulta l'ajuda del teu navegador:"
     },
-    "lastUpdated": "Última actualització: 14 de desembre de 2026"
+    "lastUpdated": "Última actualització: 23 de desembre de 2026"
   },
   "legal-notice": {
     "title": "Avís Legal",
@@ -826,7 +816,7 @@
         },
         "analytics": {
           "title": "Anàlisi",
-          "description": "Ens permeten mesurar les visites i l'ús del web amb Google Analytics. També les fan servir el motor de reserves de CoverManager i la seva monitorització tècnica amb New Relic."
+          "description": "Ens permeten mesurar les visites i l'ús del web amb Google Analytics."
         },
         "advertising": {
           "title": "Publicitat",
